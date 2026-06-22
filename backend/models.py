@@ -9,7 +9,7 @@ Fixes applied:
 from datetime import datetime, timezone
 from sqlalchemy import String, Integer, Boolean, Text, ForeignKey, DateTime
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from database import Base
+from .database import Base
 
 
 def _now() -> datetime:

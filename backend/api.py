@@ -2,9 +2,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-import crud
-from database import get_db
-from schemas import (
+from . import crud
+from .database import get_db
+from .schemas import (
     UserCreate,
     UserUpdate,
     UserResponse,
