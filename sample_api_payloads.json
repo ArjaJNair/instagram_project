@@ -1,0 +1,120 @@
+{
+  "info": {
+    "name": "Instagram Clone API — Sample Payloads",
+    "description": "Postman collection with supported raw JSON bodies for common endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /users — Register User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"alex_gram\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"full_name\": \"Alex Johnson\",\n  \"bio\": \"📸 Photographer & Travel enthusiast\",\n  \"profile_picture\": \"https://example.com/avatar.jpg\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/users",
+          "host": ["{{base_url}}"],
+          "path": ["users"]
+        }
+      }
+    },
+    {
+      "name": "POST /posts — Create Post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": 1,\n  \"caption\": \"Watching the sunset from Eravikulam ✨ #Munnar #Kerala\",\n  \"location\": \"Munnar, Kerala\",\n  \"image_url\": \"https://example.com/post1.jpg\",\n  \"video_url\": null,\n  \"media_type\": \"image\",\n  \"allow_comments\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/posts",
+          "host": ["{{base_url}}"],
+          "path": ["posts"]
+        }
+      }
+    },
+    {
+      "name": "POST /follow — Follow a User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"follower_id\": 1,\n  \"following_id\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/follow",
+          "host": ["{{base_url}}"],
+          "path": ["follow"]
+        }
+      }
+    },
+    {
+      "name": "DELETE /follow — Unfollow a User",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"follower_id\": 1,\n  \"following_id\": 2\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/follow",
+          "host": ["{{base_url}}"],
+          "path": ["follow"]
+        }
+      }
+    }
+  ]
+}

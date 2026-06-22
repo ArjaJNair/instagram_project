@@ -1,0 +1,1687 @@
+{
+  "info": {
+    "name": "Instagram Clone API",
+    "description": "Full Postman collection for the Instagram Clone REST API (FastAPI + SQLAlchemy).\n\nBase URL is stored in the `base_url` collection variable — change it if your server runs on a different port.\n\nDefault: http://localhost:8000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "instagram-clone-api-v2"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "🏠 Health",
+      "item": [
+        {
+          "name": "GET / — Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                ""
+              ]
+            },
+            "description": "Returns API version and status."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Welcome to Instagram Clone API\", \"status\": \"ok\", \"version\": \"2.0\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "👥 Users",
+      "item": [
+        {
+          "name": "POST /users — Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"alex_gram\",\n  \"email\": \"alex@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"full_name\": \"Alex Johnson\",\n  \"bio\": \"📸 Photographer & Travel enthusiast\",\n  \"profile_picture\": \"https://example.com/avatar.jpg\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Register a new user. Password is bcrypt-hashed before storage. Returns 409 if username or email already exists."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"user_id\": 1,\n  \"username\": \"alex_gram\",\n  \"email\": \"alex@example.com\",\n  \"full_name\": \"Alex Johnson\",\n  \"bio\": \"📸 Photographer & Travel enthusiast\",\n  \"profile_picture\": \"https://example.com/avatar.jpg\",\n  \"is_private\": false,\n  \"is_verified\": false,\n  \"created_at\": \"2025-06-22T10:00:00\"\n}"
+            },
+            {
+              "name": "409 Conflict — Username taken",
+              "status": "Conflict",
+              "code": 409,
+              "body": "{\"detail\": \"Username already taken\"}"
+            }
+          ]
+        },
+        {
+          "name": "GET /users — List All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            },
+            "description": "Returns all registered users."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /users/:user_id — Get User by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Returns a single user by their ID. 404 if not found."
+          },
+          "response": [
+            {
+              "name": "404 Not Found",
+              "status": "Not Found",
+              "code": 404,
+              "body": "{\"detail\": \"User not found\"}"
+            }
+          ]
+        },
+        {
+          "name": "PUT /users/:user_id — Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Alex J.\",\n  \"bio\": \"Updated bio 🌍\",\n  \"profile_picture\": \"https://example.com/new_avatar.jpg\",\n  \"is_private\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Partial update — only send fields you want to change. All fields are optional."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /users/:user_id — Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "Permanently deletes a user. 404 if not found."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"User deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🤝 Follow",
+      "item": [
+        {
+          "name": "POST /follow — Follow a User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"follower_id\": 1,\n  \"following_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "follow"
+              ]
+            },
+            "description": "User with `follower_id` starts following user with `following_id`."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\"message\": \"Followed successfully\"}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /follow — Unfollow a User",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"follower_id\": 1,\n  \"following_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/follow",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "follow"
+              ]
+            },
+            "description": "Removes the follow relationship. 404 if relationship does not exist."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Unfollowed successfully\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "📸 Posts",
+      "item": [
+        {
+          "name": "POST /posts — Create Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"caption\": \"Watching the sunset from Eravikulam ✨ #Munnar #Kerala\",\n  \"location\": \"Munnar, Kerala\",\n  \"image_url\": \"https://example.com/post1.jpg\",\n  \"video_url\": null,\n  \"media_type\": \"image\",\n  \"allow_comments\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Creates a new post for the given user. Returns 404 if user_id doesn't exist."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"post_id\": 1,\n  \"user_id\": 1,\n  \"caption\": \"Watching the sunset from Eravikulam ✨ #Munnar #Kerala\",\n  \"location\": \"Munnar, Kerala\",\n  \"image_url\": \"https://example.com/post1.jpg\",\n  \"video_url\": null,\n  \"media_type\": \"image\",\n  \"allow_comments\": true,\n  \"created_at\": \"2025-06-22T10:00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /posts — List All Posts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts"
+              ]
+            },
+            "description": "Returns all posts from all users."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /posts/:post_id — Get Post by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Returns a single post. 404 if not found."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /posts/:post_id — Update Post",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"caption\": \"Updated caption — still magical ✨\",\n  \"location\": \"Eravikulam National Park\",\n  \"allow_comments\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Partial update of a post. Only send fields you want to change."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /posts/:post_id — Delete Post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"post_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "1"
+              ]
+            },
+            "description": "Deletes a post permanently. 404 if not found."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Post deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🖼️ Post Media",
+      "item": [
+        {
+          "name": "POST /media — Add Media to Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"post_id\": 1,\n  \"media_url\": \"https://example.com/photo1.jpg\",\n  \"media_type\": \"image\",\n  \"display_order\": 1,\n  \"video_url\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/media",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "media"
+              ]
+            },
+            "description": "Attaches a media item (image or video) to an existing post."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"media_id\": 1,\n  \"post_id\": 1,\n  \"media_url\": \"https://example.com/photo1.jpg\",\n  \"media_type\": \"image\",\n  \"display_order\": 1,\n  \"video_url\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /media — List All Media",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/media",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "media"
+              ]
+            },
+            "description": "Returns all post media items."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /media/:media_id — Delete Media",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "media",
+                "1"
+              ]
+            },
+            "description": "Deletes a media item by ID. 404 if not found.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Media deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "💬 Comments",
+      "item": [
+        {
+          "name": "POST /comments — Add Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 2,\n  \"post_id\": 1,\n  \"comment_text\": \"Absolutely stunning view! 😍\",\n  \"parent_comment_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "comments"
+              ]
+            },
+            "description": "Adds a comment to a post. Set `parent_comment_id` for a reply thread."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"comment_id\": 1,\n  \"user_id\": 2,\n  \"post_id\": 1,\n  \"comment_text\": \"Absolutely stunning view! 😍\",\n  \"created_at\": \"2025-06-22T11:00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "POST /comments — Reply to Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"post_id\": 1,\n  \"comment_text\": \"Thank you! 🙏\",\n  \"parent_comment_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "comments"
+              ]
+            },
+            "description": "Reply to an existing comment by setting parent_comment_id."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /comments — List All Comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "comments"
+              ]
+            },
+            "description": "Returns all comments across all posts."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /comments/:comment_id — Delete Comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/comments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "comments",
+                "1"
+              ]
+            },
+            "description": "Deletes a comment by ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Comment deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "❤️ Likes",
+      "item": [
+        {
+          "name": "POST /likes — Like a Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 2,\n  \"post_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/likes",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "likes"
+              ]
+            },
+            "description": "Likes a post on behalf of a user."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\"message\": \"Post liked\"}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /likes/:post_id — Unlike a Post",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 2,\n  \"post_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/likes/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "likes",
+                "1"
+              ]
+            },
+            "description": "Removes a like from a post. 404 if like doesn't exist."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Post unliked\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "#️⃣ Hashtags",
+      "item": [
+        {
+          "name": "POST /hashtags — Create Hashtag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tag_name\": \"Kerala\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/hashtags",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "hashtags"
+              ]
+            },
+            "description": "Creates a new hashtag record."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"hashtag_id\": 1,\n  \"tag_name\": \"Kerala\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /hashtags — List All Hashtags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/hashtags",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "hashtags"
+              ]
+            },
+            "description": "Returns all hashtags."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /hashtags/:hashtag_id — Delete Hashtag",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/hashtags/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "hashtags",
+                "1"
+              ]
+            },
+            "description": "Deletes a hashtag by ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"hashtag_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Hashtag deleted\"}"
+            }
+          ]
+        },
+        {
+          "name": "POST /posthashtags — Tag a Post with Hashtag",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"post_id\": 1,\n  \"hashtag_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posthashtags",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posthashtags"
+              ]
+            },
+            "description": "Links an existing hashtag to an existing post."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\"message\": \"Hashtag added to post\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🔖 Saved Posts",
+      "item": [
+        {
+          "name": "POST /savedposts — Save a Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"post_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/savedposts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "savedposts"
+              ]
+            },
+            "description": "Saves a post to the user's saved collection."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\"message\": \"Post saved\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "📖 Stories",
+      "item": [
+        {
+          "name": "POST /stories — Create Story",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"media_url\": \"https://example.com/story1.jpg\",\n  \"media_type\": \"image\",\n  \"expires_at\": \"2025-06-23T10:00:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/stories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stories"
+              ]
+            },
+            "description": "Creates a new story. `expires_at` is required (ISO 8601 datetime). Typically 24h from now."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"story_id\": 1,\n  \"user_id\": 1,\n  \"media_url\": \"https://example.com/story1.jpg\",\n  \"media_type\": \"image\",\n  \"created_at\": \"2025-06-22T10:00:00\",\n  \"expires_at\": \"2025-06-23T10:00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /stories — List All Stories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/stories",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stories"
+              ]
+            },
+            "description": "Returns all active stories."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /stories/:story_id — Get Story by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/stories/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stories",
+                "1"
+              ]
+            },
+            "description": "Returns a single story. 404 if not found."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /stories/:story_id — Delete Story",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/stories/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "stories",
+                "1"
+              ]
+            },
+            "description": "Deletes a story by ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"story_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Story deleted\"}"
+            }
+          ]
+        },
+        {
+          "name": "POST /storyviews — View a Story",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"story_id\": 1,\n  \"viewer_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/storyviews",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "storyviews"
+              ]
+            },
+            "description": "Records that a user (viewer_id) has viewed a story."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Story viewed\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🎬 Reels",
+      "item": [
+        {
+          "name": "POST /reels — Create Reel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"caption\": \"Trending dance challenge! 🔥 #DanceChallenge #Reels\",\n  \"video_url\": \"https://example.com/reels/dance.mp4\",\n  \"thumbnail_url\": \"https://example.com/reels/dance_thumb.jpg\",\n  \"duration_seconds\": 30\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/reels",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reels"
+              ]
+            },
+            "description": "Creates a new reel. `duration_seconds` must be an integer."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"reel_id\": 1,\n  \"user_id\": 1,\n  \"caption\": \"Trending dance challenge! 🔥\",\n  \"video_url\": \"https://example.com/reels/dance.mp4\",\n  \"thumbnail_url\": \"https://example.com/reels/dance_thumb.jpg\",\n  \"duration_seconds\": 30,\n  \"views\": 0,\n  \"created_at\": \"2025-06-22T10:00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /reels — List All Reels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reels",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reels"
+              ]
+            },
+            "description": "Returns all reels."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /reels/:reel_id — Get Reel by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reels/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reels",
+                "1"
+              ]
+            },
+            "description": "Returns a single reel. 404 if not found."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /reels/:reel_id — Update Reel",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"caption\": \"Updated caption 🔥\",\n  \"views\": 45200\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/reels/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reels",
+                "1"
+              ]
+            },
+            "description": "Partial update of a reel. Only send fields you want to change."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /reels/:reel_id — Delete Reel",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reels/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reels",
+                "1"
+              ]
+            },
+            "description": "Deletes a reel permanently.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reel_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Reel deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🎬💬 Reel Comments",
+      "item": [
+        {
+          "name": "POST /reelcomments — Comment on Reel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 2,\n  \"reel_id\": 1,\n  \"comment_text\": \"This is fire! 🔥🔥\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/reelcomments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reelcomments"
+              ]
+            },
+            "description": "Adds a comment to a reel."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"comment_id\": 1,\n  \"reel_id\": 1,\n  \"user_id\": 2,\n  \"comment_text\": \"This is fire! 🔥🔥\",\n  \"created_at\": \"2025-06-22T11:00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /reelcomments — List All Reel Comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reelcomments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reelcomments"
+              ]
+            },
+            "description": "Returns all reel comments."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /reelcomments/:comment_id — Delete Reel Comment",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/reelcomments/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "reelcomments",
+                "1"
+              ]
+            },
+            "description": "Deletes a reel comment by ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Reel comment deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🔔 Notifications",
+      "item": [
+        {
+          "name": "POST /notifications — Create Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"actor_id\": 2,\n  \"receiver_id\": 1,\n  \"notification_type\": \"like\",\n  \"reference_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Creates a notification. `notification_type` can be: `like`, `comment`, `follow`, `mention`, `reel_like`, etc."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"notification_id\": 1,\n  \"actor_id\": 2,\n  \"receiver_id\": 1,\n  \"reference_id\": 1,\n  \"notification_type\": \"like\",\n  \"is_read\": false,\n  \"created_at\": \"2025-06-22T10:00:00\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /notifications — List All Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications"
+              ]
+            },
+            "description": "Returns all notifications."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /notifications/:notification_id — Get Notification",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/notifications/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "1"
+              ]
+            },
+            "description": "Returns a single notification."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /notifications/:notification_id — Mark as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "1"
+              ]
+            },
+            "description": "Marks a notification as read (`is_read: true`). No request body needed.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_read\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\n  \"notification_id\": 1,\n  \"is_read\": true,\n  ...\n}"
+            }
+          ]
+        },
+        {
+          "name": "DELETE /notifications/:notification_id — Delete Notification",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "notifications",
+                "1"
+              ]
+            },
+            "description": "Deletes a notification permanently.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notification_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Notification deleted\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "🛡️ Roles",
+      "item": [
+        {
+          "name": "POST /roles — Create Role",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_name\": \"admin\",\n  \"description\": \"Full access to all resources\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/roles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roles"
+              ]
+            },
+            "description": "Creates a new user role. Common roles: `user`, `admin`, `moderator`."
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "status": "Created",
+              "code": 201,
+              "body": "{\n  \"role_id\": 1,\n  \"role_name\": \"admin\",\n  \"description\": \"Full access to all resources\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "GET /roles — List All Roles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/roles",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roles"
+              ]
+            },
+            "description": "Returns all defined roles."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /roles/:role_id — Get Role by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/roles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roles",
+                "1"
+              ]
+            },
+            "description": "Returns a single role. 404 if not found."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /roles/:role_id — Update Role",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_name\": \"moderator\",\n  \"description\": \"Can moderate content and comments\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/roles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roles",
+                "1"
+              ]
+            },
+            "description": "Updates a role's name and/or description."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /roles/:role_id — Delete Role",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/roles/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "roles",
+                "1"
+              ]
+            },
+            "description": "Deletes a role by ID.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"role_id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "body": "{\"message\": \"Role deleted\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
