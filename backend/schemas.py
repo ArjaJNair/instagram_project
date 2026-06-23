@@ -381,3 +381,32 @@ class UserRoleResponse(BaseSchema):
     role_id: int
     role_name: str
     description: Optional[str] = None
+
+
+# ---------------------------------------------------------------------------
+# Conversation / Message
+# ---------------------------------------------------------------------------
+
+class ConversationCreate(BaseSchema):
+    pass
+
+
+class ConversationResponse(BaseSchema):
+    conversation_id: int
+    created_at: datetime
+
+
+class MessageCreate(BaseSchema):
+    conversation_id: int
+    sender_id: int
+    receiver_id: int
+    content: str
+
+
+class MessageResponse(BaseSchema):
+    message_id: int
+    conversation_id: int
+    sender_id: int
+    receiver_id: int
+    content: str
+    sent_at: datetime

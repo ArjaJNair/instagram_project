@@ -30,6 +30,8 @@ from .models import (
     ReelLike,
     Notification,
     UserRole,
+    Conversation,
+    Message,
 )
 
 
@@ -264,6 +266,23 @@ class NotificationCRUD(BaseCRUD):
 class UserRoleCRUD(BaseCRUD):
     model = UserRole
     pk_field = "role_id"
+
+
+class ConversationCRUD(BaseCRUD):
+    model = Conversation
+    pk_field = "conversation_id"
+
+
+class MessageCRUD(BaseCRUD):
+    model = Message
+    pk_field = "message_id"
+
+    async def get_by_conversation(self, conversation_id: int):
+        result = await self.db.execute(
+            select(Message).where(Message.conversation_id == conversation_id)
+            .order_by(Message.sent_at.asc())
+        )
+        return result.scalars().all()
 
 
 class SavedPostCRUD:

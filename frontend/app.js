@@ -8,15 +8,15 @@ const APP_STATE = {
   currentPage: 'home',
   createType: null,
   profile: {
-    username: 'alex_gram',
-    name: 'Alex Johnson',
+    username: 'Arja_J_Nair',
+    name: 'Arjaa',
     bio: '📸 Photographer & Travel enthusiast\n🌍 Kerala → Everywhere\n✨ Capturing moments, one frame at a time',
     avatar: 'avatar_1.png',
     website: 'https://linktr.ee/alexjohnson',
     gender: 'Prefer not to say',
-    postsCount: 48,
-    followers: 1247,
-    following: 389
+    postsCount: 0,
+    followers: 0,
+    following: 0
   },
   ownPosts: [],
   savedPosts: [],
@@ -91,7 +91,7 @@ function renderProfilePosts() {
   });
 }
 
-const API_BASE_URL = 'http://127.0.0.1:8000';
+const API_BASE_URL = 'http://127.0.0.1:8001';
 
 async function apiFetch(path, options = {}) {
   const response = await fetch(`${API_BASE_URL}${path}`, {

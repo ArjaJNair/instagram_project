@@ -58,17 +58,62 @@ class User(Base):
         foreign_keys="Notification.actor_id",
         back_populates="actor",
     )
-class Messeges(Base):
-    __tablename__ = "messeges"
+class Message(Base):
+    __tablename__ = "messages"
+    message_id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        autoincrement=True)
 
-    messege_id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    sender_id: Mapped[int] = mapped_column(ForeignKey("users.user_id"), nullable=False)
-    receiver_id: Mapped[int] = mapped_column(ForeignKey("users.user_id"), nullable=False)
-    content: Mapped[str] = mapped_column(Text, nullable=False)
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+    conversation_id: Mapped[int] = mapped_column(
+        ForeignKey("conversations.conversation_id"),
+        nullable=False)
 
-    sender = relationship("User", foreign_keys=[sender_id])
-    receiver = relationship("User", foreign_keys=[receiver_id])
+    sender_id: Mapped[int] = mapped_column(
+        ForeignKey("users.user_id"),
+        nullable=False)
+
+    receiver_id: Mapped[int] = mapped_column(
+        ForeignKey("users.user_id"),
+        nullable=False)
+
+    content: Mapped[str] = mapped_column(
+        Text,
+        nullable=False)
+
+    sent_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=_now)
+
+    conversation = relationship(
+        "Conversation",
+        back_populates="messages")
+    sender = relationship(
+        "User",
+        foreign_keys=[sender_id])
+
+    receiver = relationship(
+        "User",
+        foreign_keys=[receiver_id])
+    
+class Conversation(Base):
+    __tablename__ = "conversations"
+
+    conversation_id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        autoincrement=True
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=_now
+    )
+
+    messages = relationship(
+        "Message",
+        back_populates="conversation"
+    )
 
 class Follow(Base):
     __tablename__ = "follows"

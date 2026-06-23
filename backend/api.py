@@ -35,6 +35,10 @@ from .schemas import (
     NotificationResponse,
     UserRoleCreate,
     UserRoleResponse,
+    ConversationCreate,
+    ConversationResponse,
+    MessageCreate,
+    MessageResponse,
 )
 
 router = APIRouter(tags=["Instagram API"])
@@ -269,7 +273,7 @@ async def like_post(
     db: AsyncSession = Depends(get_db),
 ):
     await crud.PostLikeCRUD(db).like(
-        user_id=comment.user_id,
+        user_id=like.user_id,
         post_id=like.post_id,
     )
     return {"message": "Post liked"}
@@ -278,10 +282,11 @@ async def like_post(
 @router.delete("/likes/{post_id}", status_code=status.HTTP_200_OK)
 async def unlike_post(
     post_id: int,
+    like: LikeDelete,
     db: AsyncSession = Depends(get_db),
 ):
     success = await crud.PostLikeCRUD(db).unlike(
-        user_id=comment.user_id,
+        user_id=like.user_id,
         post_id=post_id,
     )
     if not success:
@@ -535,6 +540,94 @@ async def delete_notification(
     if not await crud.NotificationCRUD(db).delete(notification_id):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Notification not found")
     return {"message": "Notification deleted"}
+
+
+# ===========================================================================
+# Conversations / Messages
+# ===========================================================================
+
+@router.post(
+    "/conversations",
+    response_model=ConversationResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_conversation(
+    conversation: ConversationCreate,
+    db: AsyncSession = Depends(get_db),
+):
+    return await crud.ConversationCRUD(db).create()
+
+
+@router.get("/conversations", response_model=list[ConversationResponse])
+async def get_conversations(db: AsyncSession = Depends(get_db)):
+    return await crud.ConversationCRUD(db).get_all()
+
+
+@router.get(
+    "/conversations/{conversation_id}",
+    response_model=ConversationResponse,
+)
+async def get_conversation(
+    conversation_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    conversation = await crud.ConversationCRUD(db).get(conversation_id)
+    if not conversation:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+    return conversation
+
+
+@router.get(
+    "/conversations/{conversation_id}/messages",
+    response_model=list[MessageResponse],
+)
+async def get_conversation_messages(
+    conversation_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    if not await crud.ConversationCRUD(db).get(conversation_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+    return await crud.MessageCRUD(db).get_by_conversation(conversation_id)
+
+
+@router.post(
+    "/conversations/{conversation_id}/messages",
+    response_model=MessageResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_message(
+    conversation_id: int,
+    message: MessageCreate,
+    db: AsyncSession = Depends(get_db),
+):
+    if conversation_id != message.conversation_id:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            "Conversation ID in path and body must match",
+        )
+    if not await crud.ConversationCRUD(db).get(conversation_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+
+    return await crud.MessageCRUD(db).create(
+        conversation_id=message.conversation_id,
+        sender_id=message.sender_id,
+        receiver_id=message.receiver_id,
+        content=message.content,
+    )
+
+
+@router.get(
+    "/messages/{message_id}",
+    response_model=MessageResponse,
+)
+async def get_message(
+    message_id: int,
+    db: AsyncSession = Depends(get_db),
+):
+    message_obj = await crud.MessageCRUD(db).get(message_id)
+    if not message_obj:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Message not found")
+    return message_obj
 
 
 # ===========================================================================
