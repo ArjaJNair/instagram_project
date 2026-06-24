@@ -272,6 +272,35 @@ class ConversationCRUD(BaseCRUD):
     model = Conversation
     pk_field = "conversation_id"
 
+    async def update_seen(self, conversation_id: int, seen: bool):
+        return await self.update(conversation_id, seen=seen)
+
+    async def get_between_users(self, user_one_id: int, user_two_id: int):
+        result = await self.db.execute(
+            select(Conversation).where(
+                (
+                    (Conversation.participant_one_id == user_one_id)
+                    & (Conversation.participant_two_id == user_two_id)
+                )
+                | (
+                    (Conversation.participant_one_id == user_two_id)
+                    & (Conversation.participant_two_id == user_one_id)
+                )
+            )
+        )
+        return result.scalar_one_or_none()
+
+    async def get_for_user(self, user_id: int):
+        result = await self.db.execute(
+            select(Conversation)
+            .where(
+                (Conversation.participant_one_id == user_id)
+                | (Conversation.participant_two_id == user_id)
+            )
+            .order_by(Conversation.created_at.desc())
+        )
+        return result.scalars().all()
+
 
 class MessageCRUD(BaseCRUD):
     model = Message

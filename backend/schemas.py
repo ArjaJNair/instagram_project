@@ -388,11 +388,20 @@ class UserRoleResponse(BaseSchema):
 # ---------------------------------------------------------------------------
 
 class ConversationCreate(BaseSchema):
-    pass
+    participant_one_id: int
+    participant_two_id: int
+    seen: bool = False
+
+
+class ConversationUpdate(BaseSchema):
+    seen: Optional[bool] = None
 
 
 class ConversationResponse(BaseSchema):
     conversation_id: int
+    participant_one_id: int
+    participant_two_id: int
+    seen: bool
     created_at: datetime
 
 

@@ -71,9 +71,18 @@
       <span class="nav-label">Create</span>
     </button>
 
+    <button class="nav-item" id="nav-messages" onclick="navigate('messages')">
+      <span class="nav-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+      </span>
+      <span class="nav-label">Messages</span>
+    </button>
+
     <button class="nav-item" id="nav-profile" onclick="navigate('profile')">
       <span class="nav-icon">
-        <img id="sidebar-avatar" src="avatar_1.png" alt="Profile" class="sidebar-avatar-img"/>
+        <img id="sidebar-avatar" src="avatar_arja.png" alt="Profile" class="sidebar-avatar-img"/>
       </span>
       <span class="nav-label">Profile</span>
     </button>
@@ -94,11 +103,11 @@
   <!-- Current user info at bottom -->
   <div class="sidebar-user" id="sidebar-user-info">
     <div class="sidebar-user-avatar">
-      <img id="sidebar-bottom-avatar" src="avatar_1.png" alt="You"/>
+      <img id="sidebar-bottom-avatar" src="avatar_arja.png" alt="You"/>
     </div>
     <div class="sidebar-user-details">
-      <span class="sidebar-username" id="sidebar-username-label">alex_gram</span>
-      <span class="sidebar-name" id="sidebar-name-label">Alex Johnson</span>
+      <span class="sidebar-username" id="sidebar-username-label">ArjaJNair</span>
+      <span class="sidebar-name" id="sidebar-name-label">Arjaa</span>
     </div>
     <button class="logout-btn" id="logout-btn" title="Switch Account" onclick="showLoginModal(true)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
@@ -117,37 +126,37 @@
         <div class="stories-bar">
           <div class="story-item">
             <div class="story-ring">
-              <img src="avatar_1.png" alt="Your Story"/>
+              <img src="avatar_arja.png" alt="Your Story"/>
             </div>
             <span>Your Story</span>
           </div>
           <div class="story-item">
             <div class="story-ring has-story">
-              <img src="avatar_1.png" alt="john"/>
+              <img src="avatar_john.png" alt="john"/>
             </div>
             <span>john_d</span>
           </div>
           <div class="story-item">
             <div class="story-ring has-story">
-              <img src="avatar_1.png" alt="sarah"/>
+              <img src="avatar_sarah.png" alt="sarah"/>
             </div>
             <span>sarah_k</span>
           </div>
           <div class="story-item">
             <div class="story-ring has-story">
-              <img src="avatar_1.png" alt="mike"/>
+              <img src="avatar_mike.png" alt="mike"/>
             </div>
             <span>mike_v</span>
           </div>
           <div class="story-item">
             <div class="story-ring has-story">
-              <img src="avatar_1.png" alt="priya"/>
+              <img src="avatar_priya.png" alt="priya"/>
             </div>
             <span>priya_s</span>
           </div>
           <div class="story-item">
             <div class="story-ring has-story">
-              <img src="avatar_1.png" alt="ravi"/>
+              <img src="avatar_ravi.png" alt="ravi"/>
             </div>
             <span>ravi_m</span>
           </div>
@@ -155,192 +164,11 @@
 
         <!-- Posts Feed -->
         <div class="posts-feed" id="posts-feed">
-
-          <!-- Post 1 -->
-          <article class="post-card">
-            <div class="post-header">
-              <div class="post-user">
-                <div class="avatar-ring"><img src="avatar_1.png" alt="alex_gram"/></div>
-                <div>
-                  <span class="post-username">alex_gram</span>
-                  <span class="post-location">Munnar, Kerala</span>
-                </div>
-              </div>
-              <button class="post-more" onclick="togglePostMenu(this)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
-              </button>
-            </div>
-            <div class="post-image-wrap">
-              <img class="post-image" src="post_1.png" alt="Sunset mountains"/>
-            </div>
-            <div class="post-actions">
-              <div class="action-left">
-                <button class="action-btn like-btn" onclick="toggleLike(this)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
-                <button class="action-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <button class="action-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </button>
-              </div>
-              <button class="action-btn save-btn" onclick="toggleSave(this)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 21 12 16 5 21 5 3 19 3"/></svg>
-              </button>
-            </div>
-            <div class="post-meta">
-              <span class="like-count">2,847 likes</span>
-              <p class="post-caption"><strong>alex_gram</strong> Watching the sunset from Eravikulam — pure magic ✨🌄 <span class="hashtag">#Munnar</span> <span class="hashtag">#Kerala</span> <span class="hashtag">#Sunset</span></p>
-              <button class="view-comments">View all 142 comments</button>
-              <span class="post-time">2 HOURS AGO</span>
-            </div>
-          </article>
-
-          <!-- Post 2 -->
-          <article class="post-card">
-            <div class="post-header">
-              <div class="post-user">
-                <div class="avatar-ring"><img src="avatar_1.png" alt="sarah_k"/></div>
-                <div>
-                  <span class="post-username">sarah_k</span>
-                  <span class="post-location">Bangalore, India</span>
-                </div>
-              </div>
-              <button class="post-more" onclick="togglePostMenu(this)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
-              </button>
-            </div>
-            <div class="post-image-wrap">
-              <img class="post-image" src="post_2.png" alt="Latte art"/>
-            </div>
-            <div class="post-actions">
-              <div class="action-left">
-                <button class="action-btn like-btn" onclick="toggleLike(this)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
-                <button class="action-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <button class="action-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </button>
-              </div>
-              <button class="action-btn save-btn" onclick="toggleSave(this)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 21 12 16 5 21 5 3 19 3"/></svg>
-              </button>
-            </div>
-            <div class="post-meta">
-              <span class="like-count">1,203 likes</span>
-              <p class="post-caption"><strong>sarah_k</strong> Monday mornings hit different with a perfect latte ☕ <span class="hashtag">#CoffeeLover</span> <span class="hashtag">#LattArt</span></p>
-              <button class="view-comments">View all 87 comments</button>
-              <span class="post-time">5 HOURS AGO</span>
-            </div>
-          </article>
-
-          <!-- Reels Section -->
-          <div class="reels-section-header">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
-            <span>Reels for you</span>
+          <div class="empty-feed" id="empty-feed">
+            <h2>No posts yet</h2>
+            <p>Create a post, reel, or story to add it here.</p>
+            <button type="button" onclick="openCreateFlow('post')">Create Post</button>
           </div>
-          <div class="reels-scroll">
-            <div class="reel-card" onclick="openReelPlayer(this, 'john_d', 'Trending dance challenge! 🔥 #DanceChallenge #Reels', '45.2K')">
-              <img src="reel_thumb_1.png" alt="Reel 1"/>
-              <div class="reel-overlay">
-                <div class="reel-play">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-user">
-                    <img src="avatar_1.png" alt="john_d"/>
-                    <span>john_d</span>
-                  </div>
-                  <p class="reel-caption">Trending dance challenge! 🔥</p>
-                  <div class="reel-stats">
-                    <span>❤️ 45.2K</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="reel-card" onclick="openReelPlayer(this, 'priya_s', 'Beach life is the best life 🏖️ #Travel #Reels', '28.9K')">
-              <img src="reel_thumb_2.png" alt="Reel 2"/>
-              <div class="reel-overlay">
-                <div class="reel-play">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-user">
-                    <img src="avatar_1.png" alt="priya_s"/>
-                    <span>priya_s</span>
-                  </div>
-                  <p class="reel-caption">Beach life is the best life 🏖️</p>
-                  <div class="reel-stats">
-                    <span>❤️ 28.9K</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="reel-card" onclick="openReelPlayer(this, 'mike_v', 'City nights never sleep ✨ #CityLife', '19.1K')">
-              <img src="post_3.png" alt="Reel 3"/>
-              <div class="reel-overlay">
-                <div class="reel-play">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                </div>
-                <div class="reel-info">
-                  <div class="reel-user">
-                    <img src="avatar_1.png" alt="mike_v"/>
-                    <span>mike_v</span>
-                  </div>
-                  <p class="reel-caption">City nights never sleep ✨</p>
-                  <div class="reel-stats">
-                    <span>❤️ 19.1K</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Post 3 -->
-          <article class="post-card">
-            <div class="post-header">
-              <div class="post-user">
-                <div class="avatar-ring"><img src="avatar_1.png" alt="mike_v"/></div>
-                <div>
-                  <span class="post-username">mike_v</span>
-                  <span class="post-location">Mumbai, India</span>
-                </div>
-              </div>
-              <button class="post-more" onclick="togglePostMenu(this)">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
-              </button>
-            </div>
-            <div class="post-image-wrap">
-              <img class="post-image" src="post_3.png" alt="City night"/>
-            </div>
-            <div class="post-actions">
-              <div class="action-left">
-                <button class="action-btn like-btn" onclick="toggleLike(this)">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
-                <button class="action-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                </button>
-                <button class="action-btn">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-                </button>
-              </div>
-              <button class="action-btn save-btn" onclick="toggleSave(this)">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 21 12 16 5 21 5 3 19 3"/></svg>
-              </button>
-            </div>
-            <div class="post-meta">
-              <span class="like-count">3,512 likes</span>
-              <p class="post-caption"><strong>mike_v</strong> Mumbai never sleeps, and neither does the hustle 🌃 <span class="hashtag">#Mumbai</span> <span class="hashtag">#CityNights</span></p>
-              <button class="view-comments">View all 210 comments</button>
-              <span class="post-time">YESTERDAY</span>
-            </div>
-          </article>
-
         </div>
       </div>
 
@@ -348,10 +176,10 @@
       <div class="right-sidebar">
         <div class="right-user-card">
           <div class="right-user-info">
-            <img src="avatar_1.png" alt="You" class="right-avatar"/>
+            <img src="avatar_arja.png" alt="You" class="right-avatar"/>
             <div>
-              <span class="right-username" id="right-username">alex_gram</span>
-              <span class="right-name" id="right-name">Alex Johnson</span>
+              <span class="right-username" id="right-username">ArjaJNair</span>
+              <span class="right-name" id="right-name">Arjaa</span>
             </div>
           </div>
           <button class="switch-btn" onclick="showLoginModal()">Switch</button>
@@ -364,36 +192,36 @@
 
         <div class="suggestion-list">
           <div class="suggestion-item">
-            <img src="avatar_1.png" alt="john_d"/>
+            <img src="avatar_john.png" alt="john_d"/>
             <div class="sugg-info">
               <span>john_d</span>
               <span class="sugg-sub">Followed by sarah_k</span>
             </div>
-            <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+            <button class="follow-btn" onclick="openDmWithUsername('john_d')">Message</button>
           </div>
           <div class="suggestion-item">
-            <img src="avatar_1.png" alt="ravi_m"/>
+            <img src="avatar_ravi.png" alt="ravi_m"/>
             <div class="sugg-info">
               <span>ravi_m</span>
               <span class="sugg-sub">New to Instagram</span>
             </div>
-            <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+            <button class="follow-btn" onclick="openDmWithUsername('ravi_m')">Message</button>
           </div>
           <div class="suggestion-item">
-            <img src="avatar_1.png" alt="nina_art"/>
+            <img src="avatar_nina.png" alt="nina_art"/>
             <div class="sugg-info">
               <span>nina_art</span>
               <span class="sugg-sub">Followed by mike_v</span>
             </div>
-            <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+            <button class="follow-btn" onclick="openDmWithUsername('nina_art')">Message</button>
           </div>
           <div class="suggestion-item">
-            <img src="avatar_1.png" alt="travel_raj"/>
+            <img src="avatar_travel.png" alt="travel_raj"/>
             <div class="sugg-info">
               <span>travel_raj</span>
               <span class="sugg-sub">Followed by priya_s</span>
             </div>
-            <button class="follow-btn" onclick="toggleFollow(this)">Follow</button>
+            <button class="follow-btn" onclick="openDmWithUsername('travel_raj')">Message</button>
           </div>
         </div>
 
@@ -405,12 +233,74 @@
     </div>
   </div>
 
+  <!-- ===== EXPLORE PAGE ===== -->
+  <div class="page" id="page-explore">
+    <h2>Explore</h2>
+    <div class="explore-grid" id="explore-grid"></div>
+  </div>
+
+  <!-- ===== REELS PAGE ===== -->
+  <div class="page" id="page-reels">
+    <h2>Reels</h2>
+    <div class="reels-page-grid" id="reels-page-grid"></div>
+  </div>
+
+  <!-- ===== MESSAGES PAGE ===== -->
+  <div class="page" id="page-messages">
+    <div class="messages-shell">
+      <aside class="messages-sidebar">
+        <div class="messages-title-row">
+          <div>
+            <h2>Messages</h2>
+            <span id="messages-current-user">Direct messages</span>
+          </div>
+          <button class="new-message-btn" onclick="renderMessageContacts()" title="New message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          </button>
+        </div>
+        <div class="message-search">
+          <input id="message-search-input" type="text" placeholder="Search users" oninput="renderMessageContacts(this.value)"/>
+        </div>
+        <div class="conversation-list" id="conversation-list"></div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-empty" id="chat-empty-state">
+          <div class="chat-empty-icon">
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Select a conversation</h3>
+          <p>Choose a user from the list to start a stored DM.</p>
+        </div>
+
+        <div class="chat-active" id="chat-active-panel" style="display:none">
+          <div class="chat-header">
+            <div class="chat-user">
+              <img id="chat-user-avatar" src="avatar_arja.png" alt=""/>
+              <div>
+                <span id="chat-user-name">User</span>
+                <small id="chat-user-status">Conversation</small>
+              </div>
+            </div>
+            <button class="chat-mark-read" onclick="markActiveConversationSeen()">Mark read</button>
+          </div>
+          <div class="message-list" id="message-list"></div>
+          <div class="read-receipt" id="read-receipt"></div>
+          <form class="message-compose" onsubmit="sendActiveMessage(event)">
+            <input id="message-input" type="text" placeholder="Message..." autocomplete="off"/>
+            <button type="submit">Send</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <!-- ===== PROFILE PAGE ===== -->
   <div class="page" id="page-profile">
     <div class="profile-container">
       <div class="profile-header">
         <div class="profile-avatar-wrap" onclick="triggerAvatarUpload()">
-          <img src="avatar_1.png" alt="Profile" class="profile-avatar" id="profile-avatar-img"/>
+          <img src="avatar_arja.png" alt="Profile" class="profile-avatar" id="profile-avatar-img"/>
           <div class="avatar-edit-overlay">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
           </div>
@@ -419,7 +309,7 @@
 
         <div class="profile-info">
           <div class="profile-top-row">
-            <h1 class="profile-username" id="display-username">alex_gram</h1>
+            <h1 class="profile-username" id="display-username">ArjaJNair</h1>
             <button class="edit-profile-btn" id="edit-profile-btn" onclick="openEditProfile()">Edit Profile</button>
             <button class="settings-btn">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -433,9 +323,9 @@
           </div>
 
           <div class="profile-bio-section">
-            <p class="profile-name" id="display-name">Alex Johnson</p>
+            <p class="profile-name" id="display-name">Arjaa</p>
             <p class="profile-bio" id="display-bio">📸 Photographer & Travel enthusiast<br/>🌍 Kerala → Everywhere<br/>✨ Capturing moments, one frame at a time</p>
-            <a class="profile-link" href="#">linktr.ee/alexjohnson</a>
+            <a class="profile-link" href="#">linktr.ee/arjajnair</a>
           </div>
         </div>
       </div>
@@ -462,29 +352,8 @@
 
       <!-- Profile Posts Grid -->
       <div class="profile-grid" id="profile-posts-grid">
-        <div class="grid-item" onclick="openPostModal('post_1.png')">
-          <img src="post_1.png" alt="Post"/>
-          <div class="grid-hover"><span>❤️ 2,847</span><span>💬 142</span></div>
-        </div>
-        <div class="grid-item" onclick="openPostModal('post_2.png')">
-          <img src="post_2.png" alt="Post"/>
-          <div class="grid-hover"><span>❤️ 1,203</span><span>💬 87</span></div>
-        </div>
-        <div class="grid-item" onclick="openPostModal('post_3.png')">
-          <img src="post_3.png" alt="Post"/>
-          <div class="grid-hover"><span>❤️ 3,512</span><span>💬 210</span></div>
-        </div>
-        <div class="grid-item" onclick="openPostModal('post_1.png')">
-          <img src="post_1.png" alt="Post"/>
-          <div class="grid-hover"><span>❤️ 987</span><span>💬 43</span></div>
-        </div>
-        <div class="grid-item" onclick="openPostModal('post_2.png')">
-          <img src="post_2.png" alt="Post"/>
-          <div class="grid-hover"><span>❤️ 1,654</span><span>💬 91</span></div>
-        </div>
-        <div class="grid-item" onclick="openPostModal('post_3.png')">
-          <img src="post_3.png" alt="Post"/>
-          <div class="grid-hover"><span>❤️ 2,100</span><span>💬 178</span></div>
+        <div class="profile-empty">
+          <p>No uploads yet. Share a post or reel to display it here.</p>
         </div>
       </div>
       <div class="saved-posts-section" id="saved-posts-section" style="display:none; margin-top: 24px;">
@@ -662,9 +531,9 @@
     <div class="edit-profile-body">
       <!-- Avatar edit -->
       <div class="edit-avatar-section">
-        <img id="edit-avatar-preview" src="avatar_1.png" alt="Profile"/>
+        <img id="edit-avatar-preview" src="avatar_arja.png" alt="Profile"/>
         <div>
-          <p class="edit-avatar-name" id="edit-avatar-username">alex_gram</p>
+          <p class="edit-avatar-name" id="edit-avatar-username">ArjaJNair</p>
           <button class="change-photo-btn" onclick="triggerAvatarUpload()">Change photo</button>
         </div>
       </div>
@@ -807,14 +676,14 @@
       <h2>Instagram</h2>
     </div>
     <div class="login-form">
-      <input type="text" id="login-email" placeholder="Email or username" value="alex@example.com"/>
+      <input type="text" id="login-email" placeholder="Email or username" value="ArjaJNair"/>
       <input type="password" id="login-password" placeholder="Password" value="password"/>
       <button class="login-btn" onclick="doLogin()">Log In</button>
       <div class="login-divider"><span>OR</span></div>
       <div class="login-demo-info">
         <p>Demo accounts:</p>
         <button class="demo-acc-btn" onclick="quickLogin('admin@example.com', 'password')">👑 admin@example.com (Admin)</button>
-        <button class="demo-acc-btn" onclick="quickLogin('alex@example.com', 'password')">👤 alex@example.com (User)</button>
+        <button class="demo-acc-btn" onclick="quickLogin('ArjaJNair', 'password')">👤 ArjaJNair / Arjaa (User)</button>
         <button class="demo-acc-btn" onclick="quickLogin('sarah@example.com', 'password')">👤 sarah@example.com (User)</button>
       </div>
     </div>
@@ -828,7 +697,7 @@
     <img id="reel-viewer-img" src="" alt="" class="reel-viewer-img"/>
     <div class="reel-viewer-overlay">
       <div class="reel-viewer-user">
-        <img src="avatar_1.png" alt="" id="reel-viewer-avatar"/>
+        <img src="avatar_arja.png" alt="" id="reel-viewer-avatar"/>
         <span id="reel-viewer-username"></span>
         <button class="reel-follow-btn">Follow</button>
       </div>

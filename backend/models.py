@@ -110,9 +110,33 @@ class Conversation(Base):
         default=_now
     )
 
+    participant_one_id: Mapped[int] = mapped_column(
+        ForeignKey("users.user_id"),
+        nullable=False
+    )
+
+    participant_two_id: Mapped[int] = mapped_column(
+        ForeignKey("users.user_id"),
+        nullable=False
+    )
+
+    seen: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
     messages = relationship(
         "Message",
         back_populates="conversation"
+    )
+    participant_one = relationship(
+        "User",
+        foreign_keys=[participant_one_id]
+    )
+    participant_two = relationship(
+        "User",
+        foreign_keys=[participant_two_id]
     )
 
 class Follow(Base):

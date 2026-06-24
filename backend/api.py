@@ -36,6 +36,7 @@ from .schemas import (
     UserRoleCreate,
     UserRoleResponse,
     ConversationCreate,
+    ConversationUpdate,
     ConversationResponse,
     MessageCreate,
     MessageResponse,
@@ -555,12 +556,42 @@ async def create_conversation(
     conversation: ConversationCreate,
     db: AsyncSession = Depends(get_db),
 ):
-    return await crud.ConversationCRUD(db).create()
+    if conversation.participant_one_id == conversation.participant_two_id:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            "Conversation participants must be different users",
+        )
+
+    user_crud = crud.UserCRUD(db)
+    if not await user_crud.get(conversation.participant_one_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "First participant not found")
+    if not await user_crud.get(conversation.participant_two_id):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Second participant not found")
+
+    conversation_crud = crud.ConversationCRUD(db)
+    existing = await conversation_crud.get_between_users(
+        conversation.participant_one_id,
+        conversation.participant_two_id,
+    )
+    if existing:
+        return existing
+
+    return await conversation_crud.create(
+        participant_one_id=conversation.participant_one_id,
+        participant_two_id=conversation.participant_two_id,
+        seen=conversation.seen,
+    )
 
 
 @router.get("/conversations", response_model=list[ConversationResponse])
-async def get_conversations(db: AsyncSession = Depends(get_db)):
-    return await crud.ConversationCRUD(db).get_all()
+async def get_conversations(
+    user_id: int | None = None,
+    db: AsyncSession = Depends(get_db),
+):
+    conversation_crud = crud.ConversationCRUD(db)
+    if user_id is not None:
+        return await conversation_crud.get_for_user(user_id)
+    return await conversation_crud.get_all()
 
 
 @router.get(
@@ -577,6 +608,27 @@ async def get_conversation(
     return conversation
 
 
+@router.put(
+    "/conversations/{conversation_id}",
+    response_model=ConversationResponse,
+)
+async def update_conversation(
+    conversation_id: int,
+    conversation: ConversationUpdate,
+    db: AsyncSession = Depends(get_db),
+):
+    if conversation.seen is None:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "seen is required")
+
+    updated = await crud.ConversationCRUD(db).update_seen(
+        conversation_id,
+        seen=conversation.seen,
+    )
+    if not updated:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+    return updated
+
+
 @router.get(
     "/conversations/{conversation_id}/messages",
     response_model=list[MessageResponse],
@@ -585,8 +637,10 @@ async def get_conversation_messages(
     conversation_id: int,
     db: AsyncSession = Depends(get_db),
 ):
-    if not await crud.ConversationCRUD(db).get(conversation_id):
+    conversation = await crud.ConversationCRUD(db).get(conversation_id)
+    if not conversation:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+    await crud.ConversationCRUD(db).update_seen(conversation_id, seen=True)
     return await crud.MessageCRUD(db).get_by_conversation(conversation_id)
 
 
@@ -605,15 +659,29 @@ async def create_message(
             status.HTTP_400_BAD_REQUEST,
             "Conversation ID in path and body must match",
         )
-    if not await crud.ConversationCRUD(db).get(conversation_id):
+    conversation = await crud.ConversationCRUD(db).get(conversation_id)
+    if not conversation:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Conversation not found")
+    if message.sender_id not in {
+        conversation.participant_one_id,
+        conversation.participant_two_id,
+    } or message.receiver_id not in {
+        conversation.participant_one_id,
+        conversation.participant_two_id,
+    }:
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST,
+            "Message sender and receiver must belong to this conversation",
+        )
 
-    return await crud.MessageCRUD(db).create(
+    created_message = await crud.MessageCRUD(db).create(
         conversation_id=message.conversation_id,
         sender_id=message.sender_id,
         receiver_id=message.receiver_id,
         content=message.content,
     )
+    await crud.ConversationCRUD(db).update_seen(conversation_id, seen=False)
+    return created_message
 
 
 @router.get(
